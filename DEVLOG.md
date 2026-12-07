@@ -83,3 +83,12 @@ Append-only log of stages and key decisions. Format: `## YYYY-MM-DD — title`.
 - **Decision: a separate script**, so everyday `build_app.sh` keeps working without a certificate.
 - Verified: dry run produces the zip, and the script stops early without a certificate. **Not yet verified:** signing, notarisation and stapling (certificate not yet imported, notary profile not yet stored).
 - **Fix:** with full Xcode now installed, `scripts/test.sh` still pointed at the Command Line Tools `Testing.framework`, which broke compilation. It now adds those flags only when Command Line Tools are the selected developer directory. 47 tests pass.
+
+## 2026-12-07 — Release 0.1.1: signed and notarised
+- Version set to 0.1.1 (build 2). 47 tests pass.
+- `scripts/release.sh` run end to end: signed with Developer ID (team 5C8ACX4KA4), notarisation **Accepted** (submission 2944f5c3-6d86-4fe6-8654-513cce9dacde), stapled, `spctl` reports *Notarized Developer ID*.
+- `build/MarimoDesktop.zip` sha256 `41c9c51db7d2324650cfe639b6a0eca3e56cd02252fb1200e52df106b22956ad`.
+- Verified from the extracted zip: the app launches, starts a notebook server (healthy, web view connected) and quits leaving no processes. Hardened runtime does not block the Python child processes.
+- Setup note: signing needed Apple's *Developer ID G2* intermediate certificate, which was missing from this Mac. Added to the login keychain with the user's approval.
+- The first notarisation took more than ten minutes.
+- Apple Silicon only. Not yet published: GitHub release and Homebrew cask are pending.
