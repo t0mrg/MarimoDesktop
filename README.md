@@ -18,6 +18,12 @@ open build/MarimoDesktop.app
 ```
 If macOS blocks the app: `xattr -dr com.apple.quarantine build/MarimoDesktop.app`.
 
+## Release
+```bash
+scripts/release.sh
+```
+Builds, signs, notarises and staples `build/MarimoDesktop.zip`. Needs a *Developer ID Application* certificate and a notarytool keychain profile named `marimo-notary` (`xcrun notarytool store-credentials marimo-notary`). Use `--dry-run` to check the build without either.
+
 ## Test
 ```bash
 scripts/test.sh                              # fast, offline unit tests

@@ -77,3 +77,9 @@ Append-only log of stages and key decisions. Format: `## YYYY-MM-DD — title`.
 - **Decision: "copy packages from" pins `name==version`** for pip-installed packages (conda-installed ones and marimo are skipped; marimo is installed fresh).
 - **Decision: environments in use by an open tab can't be removed**, and linked environments are only unlinked, never deleted.
 - **Known issues / not verified (no GUI access in the build VM):** the Settings layout, the Table, the alerts and sheets, the toolbar picker and the restart banner have been compiled but not seen on screen. Linking a real conda environment is covered by unit tests (conda-meta, pip commands) but was not exercised against a live conda env, to avoid modifying the user's conda install. A running notebook doesn't pick up new packages until restarted, by design.
+
+## 2026-12-07 — Release script for Developer ID signing and notarisation
+- Added `scripts/release.sh`: checks the identity and notary profile first, builds, signs with hardened runtime and timestamp, notarises, staples, re-zips, prints tag and sha256. `--dry-run` stops after an ad-hoc zip. No secrets in the repo; credentials stay in the keychain.
+- **Decision: a separate script**, so everyday `build_app.sh` keeps working without a certificate.
+- Verified: dry run produces the zip, and the script stops early without a certificate. **Not yet verified:** signing, notarisation and stapling (certificate not yet imported, notary profile not yet stored).
+- **Fix:** with full Xcode now installed, `scripts/test.sh` still pointed at the Command Line Tools `Testing.framework`, which broke compilation. It now adds those flags only when Command Line Tools are the selected developer directory. 47 tests pass.
