@@ -7,8 +7,8 @@
 A native macOS 26 app for [Marimo](https://marimo.io) notebooks: tabs, native New/Open/Save As, a live variable browser and a Git panel.
 
 ## Requirements
-- macOS 26 (Tahoe), Apple Silicon or Intel
-- Swift 6.2+ toolchain (Command Line Tools are enough)
+- macOS 26 (Tahoe) on Apple Silicon (the released build is arm64 only)
+- To build from source: a Swift 6.2+ toolchain (Command Line Tools are enough)
 - `uv` (recommended: `brew install uv`) or Python 3.9+. On first launch the app builds a private venv in `~/Library/Application Support/MarimoDesktop/venv` and installs Marimo there. This needs internet access once.
 
 ## Install
@@ -22,10 +22,7 @@ Use the full name above. If Homebrew warns that the tap is untrusted, approve th
 brew trust --cask t0mrg/tap/marimo-desktop
 ```
 
-**Direct download:** get `MarimoDesktop.zip` from the [latest release](https://github.com/t0mrg/MarimoDesktop/releases/latest), unzip it, and move the app to Applications. The app is not notarised yet, so macOS may block the first launch. Right-click the app and choose **Open**, or run:
-```bash
-xattr -dr com.apple.quarantine /Applications/MarimoDesktop.app
-```
+**Direct download:** get `MarimoDesktop.zip` from the [latest release](https://github.com/t0mrg/MarimoDesktop/releases/latest), unzip it, and move the app to Applications. Releases are signed with a Developer ID and notarised by Apple. macOS will show its usual "downloaded from the Internet" prompt the first time you open it.
 
 ## Build and run
 ```bash
@@ -55,3 +52,6 @@ Settings (⌘,) ▸ Environments lists installed packages with versions and lets
 
 ## Project docs
 SPECIFICATION.md · WORKPLAN.md · DEVLOG.md · AGENTS.md · SKILLS.md
+
+## License
+Apache License 2.0. See [LICENSE](LICENSE).

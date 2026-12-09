@@ -92,3 +92,7 @@ Append-only log of stages and key decisions. Format: `## YYYY-MM-DD — title`.
 - Setup note: signing needed Apple's *Developer ID G2* intermediate certificate, which was missing from this Mac. Added to the login keychain with the user's approval.
 - The first notarisation took more than ten minutes.
 - Apple Silicon only. Not yet published: GitHub release and Homebrew cask are pending.
+
+## 2026-12-09 — Published 0.1.1
+- Merged origin/main (Apache-2.0 LICENSE and the README install section, no conflicts). README updated: notarised wording, accurate requirements (arm64 only), licence section.
+- Pushed `main`, created GitHub release `v0.1.1` with the notarised `MarimoDesktop.zip`, and updated the Homebrew cask (`postflight` removed).
